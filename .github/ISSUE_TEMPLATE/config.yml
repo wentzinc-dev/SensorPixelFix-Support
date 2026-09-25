@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Usage guide and FAQ
+    url: https://github.com/wentzinc-dev/SensorPixelFix-Support#how-to-use
+    about: Read the guide, FAQ, known issues, and support contact details before opening an issue.
+  - name: General questions or private support
+    url: https://github.com/wentzinc-dev/SensorPixelFix-Support#contact-and-github-issues
+    about: Find the support email address. English and Japanese inquiries are welcome.
