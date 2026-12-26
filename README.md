@@ -1,67 +1,73 @@
 # Sensor Pixel Fix Support
 
-Official support for **Sensor Pixel Fix**, an Adobe Photoshop plugin by WENTZ that helps detect and repair small sensor-related pixel defects in photographs, including isolated hot, stuck, and dead pixels.
+**Sensor Pixel Fix** is a Photoshop plugin by WENTZ. It helps you find and repair hot, stuck, and dead pixels in photographs while keeping the original image layer intact.
 
 [Report a bug](https://github.com/wentzinc-dev/SensorPixelFix-Support/issues/new?template=bug_report.md) · [Request a feature](https://github.com/wentzinc-dev/SensorPixelFix-Support/issues/new?template=feature_request.md) · [Browse issues](https://github.com/wentzinc-dev/SensorPixelFix-Support/issues)
 
-This repository contains support documentation and issue templates only. The plugin's source code and installation package are not included.
+This repository contains support documentation and issue templates. For help in English or Japanese, see [Contact and GitHub Issues](#contact-and-github-issues).
 
-## How to use
+## Quick start for v1.1.8
 
-**Detect → Review red/yellow markers → Fix**
+Use **Photoshop 26.11 or later** with an **8-bit or 16-bit RGB** document.
 
-1. Open your photograph in Photoshop and select the image layer you want to scan. Detection uses the selected source layer, rather than all visible layers combined.
-2. Open **Sensor Pixel Fix** from Photoshop's **Plugins** menu.
-3. Click **Detect** (called **Preview Defects** in some builds) to scan for suspicious pixels.
-4. Inspect the red and yellow markers at 100% zoom or closer:
-   - **Red — Detected:** pixels identified as repair candidates.
-   - **Yellow — Review:** candidates that deserve closer visual inspection.
-   Both colors indicate automatically detected candidates, not confirmed sensor defects.
-5. Click **Fix / FIX** after reviewing the results. **Fix repairs both red and yellow candidate groups.** Yellow markers are not excluded automatically.
-6. Compare the repaired result with the original. Repairs appear on a separate layer with an editable mask. Toggle the repair layer to compare, or paint black on its mask to hide an unwanted repair.
+**2K Free** supports documents up to **2,048 × 2,048 px**. Both dimensions of the canvas must fit within this limit, even if the selected layer is smaller.
 
-Keep your original image and review the result before saving or exporting. If you edit the source image or switch to another image layer, run Detect again for the intended source.
+1. **Select one image layer.** Open **Sensor Pixel Fix** from the **Plugins** menu. For most images, start with **Detection** set to **Normal** and **Defect Size (max)** set to **1px**. Click **1. Preview Defects** to scan the selected layer.
+2. **Check the red markers at 100% zoom or closer.** All candidates appear in red on one layer. For example, **Detected Pixels (12)** means the scan found 12 candidate pixels. Look for real details such as hair, fine lines, or small highlights that may have been marked by mistake.
+3. **Apply the repairs.** Click **2. FIX** to repair all candidates. The plugin hides the preview layer and adds a **Sensor Pixel Fix** layer above it. Toggle the repair layer to compare the result with the original. Paint black on its mask to hide an unwanted repair.
+
+**Direct FIX** scans and repairs in one step. It skips the preview and adds only the repair layer above the source. It processes one source layer in the current document at a time.
+
+The panel uses English. Open **Help** in the panel menu for instructions in English or Japanese.
+
+## Choosing detection settings
+
+| What you see | What to try |
+| --- | --- |
+| A single bright, dark, or colored pixel | Start with **Normal** and **1px**. |
+| Hair, texture, or highlights marked as defects | Try **Safe** and preview again. Check the red markers before applying FIX. |
+| A faint dot is missed | Try **Aggressive**, then **Extreme** if needed. Higher sensitivity can also pick up more real detail. |
+| Several pixels form a small spot | Increase **Defect Size (max)** to match the spot. The options are **1px**, **2×2**, **3×3**, **4×4**, **6×6**, and **8×8**. |
+| A bright center fades into a halo | Choose **3×3** or larger to enable halo detection, then preview again. |
+
+**Defect Size (max)** sets the largest spot the detector looks for. FIX changes only detected pixels. For example, with **6×6** selected, an isolated dot may still receive a one-pixel repair.
 
 ## FAQ
 
-### Does this repair the camera sensor itself?
+### What changed in v1.1.8?
 
-No. Sensor Pixel Fix repairs pixel artifacts in an image. It does not change your camera or repair physical sensor hardware.
+All candidates now appear on one red preview layer. Its name shows the total number of candidate pixels. The detection settings and the set of pixels that FIX processes are unchanged from v1.1.7.
 
-### Does it use a saved map of defective sensor coordinates?
+### Can I switch layers after previewing?
 
-The workflow scans the current source layer for suspicious pixels. You do not need to register a fixed coordinate map before scanning.
+FIX uses the source layer from the preview. To work on a different layer, select it and run **Preview Defects** again. Also preview again after editing the source or changing the settings so you can check the updated results.
 
-### Are red markers guaranteed defects? Are yellow markers skipped?
+### Can I exclude spots by hiding or editing the preview layer?
 
-No. Both groups are automatic candidates and may include real image detail. Red does not mean a repair is guaranteed to be correct. **Fix processes both groups**, including yellow candidates. Review the image and use the resulting repair mask to hide unwanted corrections.
+No. FIX uses the scan results. The red markers help you inspect those results. To restore a detail, paint black on the repair layer’s mask.
 
-### Is my original layer overwritten?
+### Where do the new layers appear?
 
-Repairs are placed on a separate pixel layer with an editable mask. You can hide that layer to compare with the original or adjust the mask to restore individual details.
+Preview and repair layers appear above the source in the same group. If the source is clipped or serves as the base of a clipping stack, the plugin keeps the new layers in that stack. The original image layer stays intact.
 
-### What does Direct Fix do?
+### Why didn’t a repair layer appear?
 
-If available in your version, **Direct Fix** scans and repairs without creating the red/yellow confirmation overlays. It operates on one source layer; it is not a built-in multi-file batch runner. Use the Detect → Review → Fix workflow when you want to inspect candidates first.
+Check the status message in the panel. If the scan finds no candidates, the plugin creates no preview or repair layer. If you see an error, check the document requirements above, select the intended image layer, and run **Preview Defects** again.
 
-### Which image formats should I use?
+### Does the plugin change my camera or use a saved sensor map?
 
-Use an **8-bit or 16-bit RGB** Photoshop document. Non-RGB color modes and 32-bit floating-point documents are not supported by the current workflow. Check your installed plugin's Marketplace listing for its Photoshop and operating-system requirements.
-
-### Why were real details detected, or some defects missed?
-
-Automatic detection cannot always distinguish sensor defects from fine detail, texture, noise, or tiny highlights. Results depend on the image and detection settings. Review candidates before applying Fix and inspect the repaired result afterward. If you report a detection problem, include the detection mode and a small example crop you have permission to share.
+It scans the selected image layer each time you preview. It does not change camera hardware or require a saved map of sensor coordinates.
 
 ### Do I need a GitHub account to get help?
 
-A GitHub account is needed to open or comment on an issue. You can read this guide and public issues without an account, or contact support by email below. English and Japanese inquiries are welcome.
+You can read public issues and contact support by email without an account. Sign in to GitHub to open or comment on an issue. English and Japanese inquiries are welcome.
 
-## Known Issues and limitations
+## Known issues and limitations
 
-- **False positives and missed defects:** textured areas, noise, and small highlights can be difficult to classify. Inspect both marker groups and adjust the repair mask where needed.
-- **Large and 16-bit images can take longer:** processing time depends on image size, bit depth, detection settings, and the Photoshop environment. Include these details when reporting slow processing.
-- **Old preview overlays may remain after a plugin reload:** if this happens, remove only the obsolete preview layers created by Sensor Pixel Fix, select the intended source layer, and run Detect again.
-- **Color mode limitations:** use 8-bit or 16-bit RGB documents; non-RGB and 32-bit documents are unsupported by the current workflow.
+- Automatic detection can miss defects or mark real texture, noise, and small highlights. Inspect the red markers and adjust the repair mask where needed.
+- Large images and 16-bit documents can take longer to process. Speed depends on image size, bit depth, detection settings, and the Photoshop environment. Include these details when reporting slow processing.
+- If an old preview remains after a plugin reload, remove only the obsolete preview layers created by Sensor Pixel Fix, select the intended source layer, and run **Preview Defects** again.
+- CMYK, grayscale, and 32-bit documents are unsupported. Use an 8-bit or 16-bit RGB document.
 
 See [open bug reports](https://github.com/wentzinc-dev/SensorPixelFix-Support/issues?q=is%3Aissue%20is%3Aopen%20label%3Abug) for reported problems and updates. Reports may require reproduction before they are confirmed.
 
